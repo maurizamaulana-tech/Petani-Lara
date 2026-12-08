@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title', 'Jadwal pengambilan')
+@section('content')
+<div class="container" style="max-width:850px"><div class="integration-card"><h1 class="integration-title">Jadwal pengambilan</h1><p class="integration-muted">Backend memvalidasi tanggal dan jam checkout terhadap jadwal aktif ini.</p><form method="POST" action="{{ route('seller.schedules.update') }}">@csrf @method('PUT')
+@php($days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'])
+@foreach($days as $day => $label)<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>{{ $label }}</strong><div class="integration-grid" style="margin-top:8px"><div class="field integration-span-4"><label>Jam mulai</label><input type="time" name="schedules[{{ $day }}][start_time]" value="{{ old("schedules.$day.start_time", optional($schedules->firstWhere('day_of_week',$day))->start_time ? substr($schedules->firstWhere('day_of_week',$day)->start_time,0,5) : '') }}"></div><div class="field integration-span-4"><label>Jam selesai</label><input type="time" name="schedules[{{ $day }}][end_time]" value="{{ old("schedules.$day.end_time", optional($schedules->firstWhere('day_of_week',$day))->end_time ? substr($schedules->firstWhere('day_of_week',$day)->end_time,0,5) : '') }}"></div><div class="field integration-span-4"><label>Aktif</label><select name="schedules[{{ $day }}][is_active]"><option value="0">Tidak</option><option value="1" @selected(optional($schedules->firstWhere('day_of_week',$day))->is_active)>Ya</option></select></div><input type="hidden" name="schedules[{{ $day }}][day_of_week]" value="{{ $day }}"></div></div>@endforeach
+<button class="btn btn-primary" style="margin-top:18px">Simpan jadwal</button></form></div></div>
+@endsection

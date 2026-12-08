@@ -1,0 +1,21 @@
+erDiagram
+    USERS ||--o| BUYER_PROFILES : has
+    USERS ||--o| SELLER_PROFILES : has
+    USERS ||--o{ PRODUCTS : owns
+    USERS ||--o{ SELLER_PICKUP_SCHEDULES : sets
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ SELLER_ORDERS : receives
+    CATEGORIES ||--o{ PRODUCTS : classifies
+    PRODUCTS ||--o{ PRODUCT_IMAGES : has
+    USERS ||--o| CARTS : owns
+    CARTS ||--o{ CART_ITEMS : contains
+    PRODUCTS ||--o{ CART_ITEMS : selected
+    ORDERS ||--o{ SELLER_ORDERS : splits
+    SELLER_ORDERS ||--o{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ ORDER_ITEMS : snapshot_source
+    SELLER_ORDERS ||--o| PAYMENTS : has
+    ORDER_ITEMS ||--o{ ORDER_STATUS_HISTORIES : tracks
+    USERS ||--o{ REVIEWS : buyer_reviews
+    USERS ||--o{ REVIEWS : seller_reviews
+    BUYER_PROFILES ||--o{ BUYER_INTERESTS : selects
+    CATEGORIES ||--o{ BUYER_INTERESTS : interested_in

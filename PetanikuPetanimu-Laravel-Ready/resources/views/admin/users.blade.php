@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('title', 'Kelola pengguna')
+@section('content')
+<div class="container"><h1 class="integration-title">Kelola pengguna</h1><div class="integration-table-wrap"><table class="integration-table"><thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th>Verifikasi petani</th><th>Aksi</th></tr></thead><tbody>@forelse($users as $user)<tr><td>{{ $user->name }}</td><td>{{ $user->username }}</td><td>{{ ucfirst($user->role) }}</td><td>{{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</td><td>@if($user->role==='seller'){{ ucfirst($user->sellerProfile?->verification_status ?? 'pending') }}@else—@endif</td><td>
+@if($user->role!=='admin')<form class="integration-inline-form" method="POST" action="{{ route('admin.users.status',$user) }}">@csrf @method('PATCH')<input type="hidden" name="is_active" value="{{ $user->is_active ? 0 : 1 }}"><button class="btn btn-light btn-small">{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button></form>@endif
+@if($user->role==='seller')<form class="integration-inline-form" method="POST" action="{{ route('admin.sellers.verification',$user) }}">@csrf @method('PATCH')<select name="verification_status"><option value="pending" @selected($user->sellerProfile?->verification_status==='pending')>Menunggu</option><option value="verified" @selected($user->sellerProfile?->verification_status==='verified')>Verifikasi</option><option value="rejected" @selected($user->sellerProfile?->verification_status==='rejected')>Tolak</option></select><button class="btn btn-green btn-small">Simpan</button></form>@endif
+</td></tr>@empty<tr><td colspan="6">Belum ada pengguna.</td></tr>@endforelse</tbody></table></div><div class="integration-pagination">{{ $users->links() }}</div></div>
+@endsection

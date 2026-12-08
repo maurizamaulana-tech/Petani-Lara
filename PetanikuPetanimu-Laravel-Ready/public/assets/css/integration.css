@@ -1,0 +1,55 @@
+/* Layout tambahan untuk halaman Laravel. Palet mengikuti frontend prototype. */
+.integration-main { min-height: calc(100vh - 160px); padding: 34px 0 64px; }
+.integration-footer { background: var(--ink); color: var(--paper); padding: 18px 0; }
+.integration-footer .footer-bottom { border: 0; color: rgba(255,253,243,.78); }
+.integration-user-chip { color: var(--ink); font-size: 13px; font-weight: 700; }
+.integration-alert { margin-top: 18px; border-radius: 14px; padding: 13px 17px; font-size: 14px; }
+.integration-success { background: #e6eddc; color: #30452f; border: 1px solid #c6d5b7; }
+.integration-error { background: #f8e9df; color: #793d2d; border: 1px solid #e9c4b2; }
+.integration-error ul { margin: 6px 0 0; padding-left: 20px; }
+.integration-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow-sm); padding: 26px; }
+.integration-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.integration-span-12 { grid-column: span 12; }
+.integration-span-8 { grid-column: span 8; }
+.integration-span-6 { grid-column: span 6; }
+.integration-span-4 { grid-column: span 4; }
+.integration-title { margin: 0 0 8px; color: var(--ink); font-family: 'Plus Jakarta Sans',sans-serif; font-size: clamp(25px,3vw,36px); line-height: 1.15; }
+.integration-muted { color: var(--muted); }
+.integration-form { display: grid; gap: 15px; }
+.integration-form .field { margin: 0; }
+.integration-form input, .integration-form select, .integration-form textarea { width: 100%; }
+.integration-form textarea { min-height: 100px; }
+.integration-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.integration-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.integration-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+.integration-table th, .integration-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-size: 13px; }
+.integration-table th { color: var(--ink); background: #edf0e4; font-weight: 800; }
+.integration-table tr:last-child td { border-bottom: 0; }
+.integration-stat { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.integration-stat small { display: block; color: var(--muted); margin-bottom: 7px; }
+.integration-stat strong { font-size: 28px; font-family: 'Plus Jakarta Sans',sans-serif; }
+.integration-badge { display: inline-flex; padding: 5px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; background: #e7eddf; color: #405d37; }
+.integration-badge.pending { background: #fff1cf; color: #80601a; }
+.integration-badge.danger { background: #f8e6df; color: #8a4432; }
+.integration-auth-wrap { width: min(980px, calc(100% - 36px)); margin: 18px auto; display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border-radius: 26px; background: var(--paper); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.integration-auth-visual { padding: 40px; min-height: 490px; display: flex; flex-direction: column; justify-content: end; gap: 14px; color: var(--paper); background: linear-gradient(180deg,rgba(25,48,37,.2),rgba(25,48,37,.9)), url('/assets/img/sawah.jpg') center/cover; }
+.integration-auth-visual strong { font: 800 clamp(26px,3vw,38px)/1.15 'Plus Jakarta Sans',sans-serif; }
+.integration-auth-form { padding: clamp(24px,4vw,48px); align-self: center; }
+.integration-auth-form h1 { font: 800 30px/1.15 'Plus Jakarta Sans',sans-serif; margin: 8px 0; }
+.integration-image-preview { width: 110px; height: 110px; object-fit: cover; border: 1px solid var(--line); border-radius: 16px; background: #edf0e4; }
+.integration-product-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.integration-product-card img { width: 100%; height: 190px; object-fit: cover; }
+.integration-product-card .product-copy { padding: 15px; }
+.integration-product-card h3 { margin: 6px 0; font-size: 17px; }
+.integration-empty { border: 1px dashed rgba(36,56,46,.25); border-radius: 16px; padding: 30px; color: var(--muted); text-align: center; }
+.integration-pagination { margin-top: 18px; }
+.integration-inline-form { display: inline-flex; align-items: center; gap: 8px; }
+@media (max-width: 760px) {
+  .integration-main { padding-top: 22px; }
+  .integration-auth-wrap { grid-template-columns: 1fr; }
+  .integration-auth-visual { min-height: 210px; padding: 24px; }
+  .integration-auth-form { padding: 24px; }
+  .integration-span-8, .integration-span-6, .integration-span-4 { grid-column: span 12; }
+  .integration-user-chip { display: none; }
+  .integration-card { padding: 18px; }
+}

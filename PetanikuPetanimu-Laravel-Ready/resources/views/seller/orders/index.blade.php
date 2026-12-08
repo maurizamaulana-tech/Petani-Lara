@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title', 'Pesanan masuk')
+@section('content')
+<div class="container"><h1 class="integration-title">Pesanan masuk</h1><p class="integration-muted">Hanya pesanan untuk toko kamu yang ditampilkan di sini.</p><div class="integration-table-wrap"><table class="integration-table"><thead><tr><th>Nomor pesanan</th><th>Pembeli</th><th>Pengambilan</th><th>Subtotal</th><th>Status</th><th></th></tr></thead><tbody>@forelse($orders as $order)<tr><td>{{ $order->seller_order_number }}</td><td>{{ $order->order->buyer->name }}</td><td>{{ $order->pickup_date->format('d M Y') }} · {{ substr($order->pickup_start_time,0,5) }}</td><td>Rp {{ number_format((float)$order->subtotal,0,',','.') }}</td><td>{{ ucfirst($order->status) }}</td><td><a class="text-link" href="{{ route('seller.orders.show',$order) }}">Detail</a></td></tr>@empty<tr><td colspan="6">Belum ada pesanan masuk.</td></tr>@endforelse</tbody></table></div><div class="integration-pagination">{{ $orders->links() }}</div></div>
+@endsection
